@@ -1,1 +1,780 @@
-a
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="StudyMate is your personal learning companion. Plan your studies, practise quizzes, create flashcards and achieve your academic goals.">
+    <meta name="theme-color" content="#151D35">
+
+    <title>StudyMate | Study Smarter. Achieve More.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="#dashboard" class="brand">
+            <span class="brand-icon">
+                <i data-lucide="graduation-cap"></i>
+            </span>
+            <span>Study<span class="brand-highlight">Mate</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#planner" class="nav-link" data-section="planner">
+                <i data-lucide="calendar-days"></i>
+                <span>Study Planner</span>
+            </a>
+
+            <a href="#subjects" class="nav-link" data-section="subjects">
+                <i data-lucide="book-open"></i>
+                <span>My Subjects</span>
+            </a>
+
+            <a href="#flashcards" class="nav-link" data-section="flashcards">
+                <i data-lucide="layers"></i>
+                <span>Flashcards</span>
+            </a>
+
+            <a href="#quizzes" class="nav-link" data-section="quizzes">
+                <i data-lucide="clipboard-check"></i>
+                <span>Practice Quizzes</span>
+            </a>
+
+            <a href="#focus" class="nav-link" data-section="focus">
+                <i data-lucide="timer"></i>
+                <span>Focus Room</span>
+            </a>
+
+            <a href="#notes" class="nav-link" data-section="notes">
+                <i data-lucide="notebook-pen"></i>
+                <span>My Notes</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label tools-label">YOUR PROGRESS</div>
+
+        <nav class="sidebar-nav">
+            <a href="#progress" class="nav-link" data-section="progress">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Progress Tracker</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-tip">
+                <div class="tip-icon">
+                    <i data-lucide="lightbulb"></i>
+                </div>
+                <h4>Study tip of the day</h4>
+                <p>Consistency beats cramming. A little progress every day adds up!</p>
+            </div>
+
+            <button class="profile-card" id="profileButton">
+                <div class="avatar">S</div>
+                <div class="profile-info">
+                    <strong>Student</strong>
+                    <span>My learning space</span>
+                </div>
+                <i data-lucide="settings"></i>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open menu">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <span class="breadcrumb">Workspace /</span>
+                    <span class="breadcrumb-current" id="pageTitle">Dashboard</span>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <i data-lucide="calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <button class="icon-button" id="themeToggle" aria-label="Toggle theme">
+                    <i data-lucide="moon"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page-section active" id="dashboard">
+
+            <div class="welcome-section">
+
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL STUDY SPACE</span>
+                    <h1>Welcome back, <span>Student!</span> 👋</h1>
+                    <p>Every small step brings you closer to your academic goals.</p>
+                </div>
+
+                <button class="primary-button" data-go="planner">
+                    <i data-lucide="plus"></i>
+                    Plan a study session
+                </button>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Study sessions</span>
+                        <span class="stat-icon purple">
+                            <i data-lucide="book-open-check"></i>
+                        </span>
+                    </div>
+                    <h2 id="totalSessions">0</h2>
+                    <p>Completed focus sessions</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Tasks completed</span>
+                        <span class="stat-icon green">
+                            <i data-lucide="check-circle"></i>
+                        </span>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Successfully completed tasks</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Flashcards</span>
+                        <span class="stat-icon orange">
+                            <i data-lucide="layers"></i>
+                        </span>
+                    </div>
+                    <h2 id="totalFlashcards">0</h2>
+                    <p>Your revision collection</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Quiz average</span>
+                        <span class="stat-icon blue">
+                            <i data-lucide="target"></i>
+                        </span>
+                    </div>
+                    <h2 id="quizAverage">0%</h2>
+                    <p>Average quiz performance</p>
+                </article>
+
+            </div>
+
+            <!-- DASHBOARD GRID -->
+            <div class="dashboard-grid">
+
+                <div class="content-card tasks-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Today's study plan</h3>
+                            <p>Stay organised and keep moving.</p>
+                        </div>
+
+                        <button class="text-button" data-go="planner">
+                            View all
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="task-list" id="dashboardTasks"></div>
+
+                </div>
+
+                <div class="content-card goal-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Daily progress</h3>
+                            <p>Your daily study goal</p>
+                        </div>
+                        <span class="goal-icon">
+                            <i data-lucide="trophy"></i>
+                        </span>
+                    </div>
+
+                    <div class="goal-number">
+                        <strong id="goalPercentage">0%</strong>
+                        <span>completed</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="goalProgress"></div>
+                    </div>
+
+                    <p class="goal-description" id="goalDescription">
+                        Start completing your study tasks!
+                    </p>
+
+                    <button class="secondary-button full-button" data-go="planner">
+                        View study plan
+                    </button>
+
+                </div>
+
+                <div class="content-card subjects-preview">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>My subjects</h3>
+                            <p>Keep your learning organised.</p>
+                        </div>
+
+                        <button class="text-button" data-go="subjects">
+                            Explore
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="subject-list" id="dashboardSubjects"></div>
+
+                </div>
+
+                <div class="content-card quick-tools">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Quick access</h3>
+                            <p>Your favourite study tools.</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-tools-grid">
+
+                        <button class="quick-tool" data-go="flashcards">
+                            <span class="tool-icon purple">
+                                <i data-lucide="layers"></i>
+                            </span>
+                            <strong>Flashcards</strong>
+                            <small>Revise quickly</small>
+                        </button>
+
+                        <button class="quick-tool" data-go="quizzes">
+                            <span class="tool-icon blue">
+                                <i data-lucide="brain"></i>
+                            </span>
+                            <strong>Take a quiz</strong>
+                            <small>Test yourself</small>
+                        </button>
+
+                        <button class="quick-tool" data-go="focus">
+                            <span class="tool-icon orange">
+                                <i data-lucide="timer"></i>
+                            </span>
+                            <strong>Focus room</strong>
+                            <small>Study distraction-free</small>
+                        </button>
+
+                        <button class="quick-tool" data-go="notes">
+                            <span class="tool-icon green">
+                                <i data-lucide="notebook-pen"></i>
+                            </span>
+                            <strong>My notes</strong>
+                            <small>Save ideas</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STUDY PLANNER -->
+        <section class="page-section" id="planner">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">STAY PRODUCTIVE</span>
+                    <h1>Study Planner</h1>
+                    <p>Plan your learning activities and manage your time.</p>
+                </div>
+
+                <button class="primary-button" id="addTaskButton">
+                    <i data-lucide="plus"></i>
+                    Add new task
+                </button>
+            </div>
+
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Your study tasks</h3>
+                        <p>Check off tasks as you complete them.</p>
+                    </div>
+                    <span class="count-badge" id="taskCount">0 tasks</span>
+                </div>
+
+                <div class="filter-tabs" id="taskFilters">
+                    <button class="filter-button active" data-filter="all">All tasks</button>
+                    <button class="filter-button" data-filter="pending">Pending</button>
+                    <button class="filter-button" data-filter="completed">Completed</button>
+                </div>
+
+                <div class="planner-list" id="plannerList"></div>
+
+            </div>
+
+        </section>
+
+        <!-- SUBJECTS -->
+        <section class="page-section" id="subjects">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR LEARNING LIBRARY</span>
+                    <h1>My Subjects</h1>
+                    <p>Organise the subjects you are currently studying.</p>
+                </div>
+            </div>
+
+            <div class="subject-grid" id="subjectGrid"></div>
+
+        </section>
+
+        <!-- FLASHCARDS -->
+        <section class="page-section" id="flashcards">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ACTIVE RECALL</span>
+                    <h1>Flashcards</h1>
+                    <p>Remember more by testing what you know.</p>
+                </div>
+
+                <button class="primary-button" id="addFlashcardButton">
+                    <i data-lucide="plus"></i>
+                    Create flashcard
+                </button>
+            </div>
+
+            <div class="flashcard-layout">
+
+                <div class="content-card flashcard-study">
+
+                    <div class="flashcard-top">
+                        <span id="flashcardCounter">0 / 0</span>
+                        <span>Click the card to reveal the answer</span>
+                    </div>
+
+                    <div class="flashcard" id="flashcardDisplay" tabindex="0" role="button" aria-label="Reveal flashcard answer">
+
+                        <span class="flashcard-label" id="flashcardLabel">QUESTION</span>
+
+                        <h2 id="flashcardText">
+                            Your flashcards will appear here.
+                        </h2>
+
+                        <span class="flip-hint">
+                            <i data-lucide="repeat"></i>
+                            Tap to flip
+                        </span>
+
+                    </div>
+
+                    <div class="flashcard-controls">
+
+                        <button class="secondary-button" id="previousCard">
+                            <i data-lucide="chevron-left"></i>
+                            Previous
+                        </button>
+
+                        <button class="primary-button" id="nextCard">
+                            Next
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="content-card flashcard-info">
+
+                    <h3>Revision tips</h3>
+
+                    <div class="tip-item">
+                        <span class="tip-number">01</span>
+                        <div>
+                            <strong>Try to remember first</strong>
+                            <p>Think about the answer before revealing it.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <span class="tip-number">02</span>
+                        <div>
+                            <strong>Repeat difficult cards</strong>
+                            <p>Spend extra time on concepts you find difficult.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <span class="tip-number">03</span>
+                        <div>
+                            <strong>Revise consistently</strong>
+                            <p>Short revision sessions can improve retention.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- QUIZZES -->
+        <section class="page-section" id="quizzes">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+                    <h1>Practice Quizzes</h1>
+                    <p>Challenge yourself and discover what you know.</p>
+                </div>
+            </div>
+
+            <div class="quiz-intro content-card" id="quizIntro">
+
+                <div class="quiz-intro-icon">
+                    <i data-lucide="brain"></i>
+                </div>
+
+                <h2>Ready to challenge yourself?</h2>
+
+                <p>Answer multiple-choice questions and receive your results immediately.</p>
+
+                <div class="quiz-details">
+                    <span><i data-lucide="list-checks"></i> 5 questions</span>
+                    <span><i data-lucide="clock"></i> Self-paced</span>
+                    <span><i data-lucide="award"></i> Instant results</span>
+                </div>
+
+                <button class="primary-button" id="startQuizButton">
+                    Start quiz
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+            </div>
+
+            <div class="content-card quiz-container hidden" id="quizContainer">
+
+                <div class="quiz-progress-header">
+                    <span id="questionCounter">Question 1 of 5</span>
+                    <span id="quizScore">Score: 0</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="quizProgress"></div>
+                </div>
+
+                <h2 id="questionText"></h2>
+
+                <div class="quiz-options" id="quizOptions"></div>
+
+                <div class="quiz-feedback" id="quizFeedback"></div>
+
+                <button class="primary-button hidden" id="nextQuestionButton">
+                    Next question
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+            </div>
+
+            <div class="content-card quiz-result hidden" id="quizResult">
+
+                <span class="result-icon">
+                    <i data-lucide="trophy"></i>
+                </span>
+
+                <h2>Quiz completed!</h2>
+
+                <div class="result-score" id="resultScore">0%</div>
+
+                <p id="resultMessage"></p>
+
+                <button class="primary-button" id="restartQuizButton">
+                    Try again
+                    <i data-lucide="refresh-cw"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- FOCUS ROOM -->
+        <section class="page-section" id="focus">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">FOCUS ON YOUR GOALS</span>
+                    <h1>Focus Room</h1>
+                    <p>Give your studies your undivided attention.</p>
+                </div>
+            </div>
+
+            <div class="focus-layout">
+
+                <div class="content-card focus-card">
+
+                    <div class="focus-mode-tabs">
+                        <button class="focus-mode active" data-minutes="25">Focus</button>
+                        <button class="focus-mode" data-minutes="5">Short break</button>
+                        <button class="focus-mode" data-minutes="15">Long break</button>
+                    </div>
+
+                    <div class="timer-circle" id="timerCircle">
+
+                        <div class="timer-inner">
+                            <span class="timer-status" id="timerStatus">TIME TO FOCUS</span>
+                            <strong id="timerDisplay">25:00</strong>
+                            <span id="timerSubtext">Stay consistent.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="timer-controls">
+
+                        <button class="primary-button" id="timerStart">
+                            <i data-lucide="play"></i>
+                            Start
+                        </button>
+
+                        <button class="secondary-button" id="timerReset">
+                            <i data-lucide="rotate-ccw"></i>
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="content-card focus-tips">
+
+                    <span class="eyebrow">THE POMODORO METHOD</span>
+                    <h2>Work with your brain, not against it.</h2>
+
+                    <p>Break your study time into manageable intervals. Focus, take short breaks and return refreshed.</p>
+
+                    <div class="focus-step">
+                        <span>01</span>
+                        <div>
+                            <strong>Choose a task</strong>
+                            <p>Know exactly what you want to accomplish.</p>
+                        </div>
+                    </div>
+
+                    <div class="focus-step">
+                        <span>02</span>
+                        <div>
+                            <strong>Focus completely</strong>
+                            <p>Work without unnecessary distractions.</p>
+                        </div>
+                    </div>
+
+                    <div class="focus-step">
+                        <span>03</span>
+                        <div>
+                            <strong>Take a break</strong>
+                            <p>Give yourself time to recharge.</p>
+                        </div>
+                    </div>
+
+                    <div class="session-total">
+                        <span>Completed focus sessions</span>
+                        <strong id="focusSessions">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NOTES -->
+        <section class="page-section" id="notes">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL KNOWLEDGE BASE</span>
+                    <h1>My Notes</h1>
+                    <p>Write down important information and save your ideas.</p>
+                </div>
+
+                <button class="primary-button" id="newNoteButton">
+                    <i data-lucide="plus"></i>
+                    New note
+                </button>
+            </div>
+
+            <div class="notes-grid" id="notesGrid"></div>
+
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="page-section" id="progress">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR ACADEMIC JOURNEY</span>
+                    <h1>Progress Tracker</h1>
+                    <p>See your achievements and keep improving.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed tasks</span>
+                        <span class="stat-icon green"><i data-lucide="check-circle"></i></span>
+                    </div>
+                    <h2 id="progressTasks">0</h2>
+                    <p>Tasks successfully completed</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Focus sessions</span>
+                        <span class="stat-icon purple"><i data-lucide="timer"></i></span>
+                    </div>
+                    <h2 id="progressSessions">0</h2>
+                    <p>Completed focus sessions</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Quizzes taken</span>
+                        <span class="stat-icon blue"><i data-lucide="clipboard-check"></i></span>
+                    </div>
+                    <h2 id="progressQuizzes">0</h2>
+                    <p>Completed quizzes</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Average score</span>
+                        <span class="stat-icon orange"><i data-lucide="target"></i></span>
+                    </div>
+                    <h2 id="progressAverage">0%</h2>
+                    <p>Your average quiz score</p>
+                </article>
+
+            </div>
+
+            <div class="content-card achievement-card">
+
+                <span class="achievement-icon">
+                    <i data-lucide="medal"></i>
+                </span>
+
+                <h2>Keep building your success story.</h2>
+
+                <p>Every completed task, every revision session and every new concept you learn contributes to your growth.</p>
+
+                <button class="primary-button" data-go="planner">
+                    Continue learning
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MODAL -->
+        <div class="modal-backdrop hidden" id="modalBackdrop">
+
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+                <div class="modal-header">
+                    <h2 id="modalTitle">Create new item</h2>
+                    <button class="icon-button" id="closeModal" aria-label="Close">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <form id="modalForm">
+                    <div id="modalFields"></div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="secondary-button" id="cancelModal">
+                            Cancel
+                        </button>
+                        <button type="submit" class="primary-button" id="saveModal">
+                            Save
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- TOAST -->
+        <div class="toast" id="toast" role="status" aria-live="polite">
+            <i data-lucide="check-circle"></i>
+            <span id="toastMessage">Saved successfully!</span>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>Made for curious minds. <strong>StudyMate © <span id="footerYear"></span></strong></p>
+            <span>Study smarter. Achieve more.</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>
